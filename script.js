@@ -1,5 +1,5 @@
 // غيّر كلمة المرور هنا قبل النشر
-const SITE_PASSWORD = '2027';
+const SITE_PASSWORD = '18/4/2009';
 const gate = document.getElementById('gate');
 const site = document.getElementById('site');
 const pass = document.getElementById('pass');

@@ -102,3 +102,34 @@
 .skip-btn{background:transparent;font-size:23px;padding:12px 18px;opacity:.95}
 .music-footer{text-align:center;color:#d8b9b8;font:italic 13px 'Playfair Display',serif;margin:18px 0 0}
 @media(max-width:390px){.music-section{padding-inline:2px}.music-player{padding:14px 13px 20px}.play-btn{width:72px;height:72px}.track-info{padding-top:18px}}
+
+/* Mobile-first fix for the opening password screen only */
+html, body { width: 100%; min-width: 0; }
+main { width: 100%; }
+#gate {
+  width: 100%;
+  min-height: calc(100svh - 70px);
+  align-items: center;
+  justify-content: center;
+  padding: 18px 0;
+}
+#gate .gate-card {
+  display: block;
+  width: min(100%, 420px);
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 600px) {
+  main { padding: 28px 16px 24px; }
+  #gate { min-height: calc(100dvh - 52px); min-height: calc(100svh - 52px); }
+  #gate .gate-card {
+    width: 100%;
+    padding: clamp(24px, 7vw, 38px) clamp(18px, 6vw, 26px);
+    border-radius: 20px;
+  }
+  #gate .heart-frame { width: 66px; height: 66px; font-size: 39px; }
+  #gate h1 { font-size: clamp(32px, 9vw, 42px); }
+  #gate .sub { font-size: 14px; line-height: 1.8; }
+  #gate input, #gate .primary { min-height: 48px; }
+}

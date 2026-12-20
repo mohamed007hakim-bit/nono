@@ -49,7 +49,19 @@
 </section>
 <section class="section videos"><h2 class="section-title">شوية لحظات متصورة 🎞️</h2><div class="video-grid"><figure><video controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="metadata" oncontextmenu="return false" src="assets/videos/video1.mp4"></video><figcaption>❤️</figcaption></figure><figure><video controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="metadata" oncontextmenu="return false" src="assets/videos/video2.mp4"></video><figcaption>❤️</figcaption></figure><figure><video controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="metadata" oncontextmenu="return false" src="assets/videos/video3.mp4"></video><figcaption>❤️</figcaption></figure></div></section>
 <section class="section dates"><h2 class="section-title">تواريخ مش بننساها</h2><div class="date-card"><span>🎂</span><div><small>يوم ميلادك</small><strong>18 / 4 / 2009</strong></div></div><div class="date-card"><span>❤️</span><div><small>رجعنا نتكلم</small><strong>13 ديسمبر 2026</strong></div></div></section>
-<section class="section wishes"><h2 class="section-title">أمنية أتمنيها لينا ✨</h2><p class="muted">المكان ده ليكي يا نونو.. اكتبي الأمنية اللي نفسك فيها ❤️</p><div class="wish-form"><textarea id="wishInput" rows="4" maxlength="500" placeholder="اكتبي أمنيتك هنا... ✨"></textarea><button class="wish-button" id="wishSave">احفظي أمنيتك ♡</button><p class="wish-feedback" id="wishFeedback" aria-live="polite"></p></div></section>
+<section class="section wishes">
+  <h2 class="section-title">أمنية أتمنيها لينا ✨</h2>
+  <p class="muted">المكان ده ليكي يا نونو.. اكتبي الأمنية اللي نفسك فيها ❤️</p>
+  <form class="wish-form" id="wishForm">
+    <input type="hidden" name="access_key" value="81bba802-e21e-425e-b67e-190df86bd346">
+    <input type="hidden" name="subject" value="أمنية جديدة من نونو ❤️">
+    <input type="hidden" name="from_name" value="Our Little World">
+    <input type="checkbox" name="botcheck" class="hidden" style="display:none">
+    <textarea id="wishInput" name="message" rows="4" maxlength="500" required placeholder="اكتبي أمنيتك هنا... ✨"></textarea>
+    <button class="wish-button" id="wishSave" type="submit">ابعتي أمنيتك ❤️</button>
+    <p class="wish-feedback" id="wishFeedback" aria-live="polite"></p>
+  </form>
+</section>
 <footer><p>made with love ♡</p></footer>
 </div>
 </main>

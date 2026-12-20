@@ -14,16 +14,48 @@ const modal=document.getElementById('modal');
 document.querySelectorAll('.gift').forEach(b=>b.addEventListener('click',()=>{document.getElementById('modalText').textContent=b.dataset.gift;modal.classList.remove('hidden')}));
 document.getElementById('closeModal').addEventListener('click',()=>modal.classList.add('hidden'));
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.add('hidden')});
+// إرسال أمنية نونو إلى البريد الإلكتروني عبر Web3Forms.
+const wishForm=document.getElementById('wishForm');
 const wishInput=document.getElementById('wishInput');
 const wishFeedback=document.getElementById('wishFeedback');
-// الأمنية بتتحفظ على نفس الجهاز والمتصفح فقط.
-document.getElementById('wishSave').addEventListener('click',()=>{
-  const wish=wishInput.value.trim();
-  if(!wish){wishFeedback.textContent='اكتبي أمنيتك الأول يا نونو ❤️';return;}
-  try{localStorage.setItem('nonoWish',wish);wishFeedback.textContent='اتحفظت أمنيتك يا نونو ❤️';}
-  catch(e){wishFeedback.textContent='مش قادرين نحفظها على الجهاز ده.';}
-});
-try{const savedWish=localStorage.getItem('nonoWish');if(savedWish)wishInput.value=savedWish;}catch(e){}
+const wishButton=document.getElementById('wishSave');
+
+if(wishForm){
+  wishForm.addEventListener('submit',async(event)=>{
+    event.preventDefault();
+    const wish=wishInput.value.trim();
+
+    if(!wish){
+      wishFeedback.textContent='اكتبي أمنيتك الأول يا نونو ❤️';
+      wishInput.focus();
+      return;
+    }
+
+    wishButton.disabled=true;
+    wishButton.textContent='جاري إرسال أمنيتك...';
+    wishFeedback.textContent='';
+
+    try{
+      const response=await fetch('https://api.web3forms.com/submit',{
+        method:'POST',
+        body:new FormData(wishForm)
+      });
+      const result=await response.json();
+
+      if(response.ok && result.success){
+        wishFeedback.textContent='وصلت أمنيتك بنجاح ❤️';
+        wishForm.reset();
+      }else{
+        wishFeedback.textContent=result.message || 'حصلت مشكلة في الإرسال. حاولي تاني.';
+      }
+    }catch(error){
+      wishFeedback.textContent='تعذر الإرسال. اتأكدي من اتصال الإنترنت وحاولي تاني.';
+    }finally{
+      wishButton.disabled=false;
+      wishButton.textContent='ابعتي أمنيتك ❤️';
+    }
+  });
+}
 const audio=document.getElementById('song');
 const musicBtn=document.getElementById('musicBtn');
 const playIcon=document.getElementById('playIcon');
